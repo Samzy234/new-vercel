@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap');
+
+/* ─── DESIGN TOKENS ─────────────────────────────────────────── */
+:root {
+  --ink:     #0E0E0F;
+  --ink-60:  rgba(14,14,15,0.6);
+  --ink-20:  rgba(14,14,15,0.12);
+  --paper:   #F4F2EE;
+  --paper-2: #EDEBE7;
+  --stone:   #C8BFB0;
+  --accent:  #3B5BDB;
+  --amber:   #B5863A;
+  --radius:  2px;
+  --ease:    cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* ─── BASE ───────────────────────────────────────────────────── */
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ─── TYPOGRAPHY ─────────────────────────────────────────────── */
+.font-display { font-family: 'Space Grotesk', sans-serif; }
+.font-mono    { font-family: 'JetBrains Mono', monospace; }
+
+/* ─── CURSOR ─────────────────────────────────────────────────── */
+@media (hover: hover) {
+  body { cursor: none; }
+  a, button, [role="button"] { cursor: none; }
+}
+
+/* ─── SELECTION ──────────────────────────────────────────────── */
+::selection { background: var(--accent); color: white; }
+
+/* ─── GRID BACKGROUND ────────────────────────────────────────── */
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(14,14,15,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(14,14,15,0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.grid-overlay-white {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* ─── EYEBROW ────────────────────────────────────────────────── */
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-60);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: var(--stone);
+  flex-shrink: 0;
+}
+.eyebrow-light { color: var(--stone); }
+.eyebrow-light::before { background: rgba(255,255,255,0.2); }
+
+/* ─── MARQUEE ────────────────────────────────────────────────── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 24s linear infinite; }
+
+/* ─── SKILL BARS ─────────────────────────────────────────────── */
+.skill-bar-fill {
+  transition: width 1.4s cubic-bezier(0, 0, 0.2, 1);
+}
+
+/* ─── SCROLL LINE ────────────────────────────────────────────── */
+@keyframes scrollDown {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
+.animate-scroll-line::after {
+  content: '';
+  position: absolute;
+  top: -100%; left: 0; right: 0; bottom: 0;
+  background: var(--accent);
+  animation: scrollDown 2s cubic-bezier(0.25,0.1,0.25,1) infinite;
+}
+
+/* ─── CURSOR PULSE ───────────────────────────────────────────── */
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.7); }
+}
+.animate-pulse-dot { animation: pulse 2.5s infinite; }
